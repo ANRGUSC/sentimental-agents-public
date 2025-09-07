@@ -4,7 +4,7 @@ This project implements a multi-agent dialogue simulation system for candidate e
 
 ## Prerequisites
 
-- [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Anaconda](https://www.anaconda.com/products/distribution)
+- [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html)
 - Git (to clone the repository)
 
 ## Setup Instructions
