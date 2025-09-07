@@ -48,8 +48,8 @@ micromamba run -n "$ENV_NAME" python -m pip install --upgrade pip
 
 # Install packages from requirements.txt
 echo "Installing packages from requirements.txt..."
-if [ -f "requirements.txt" ]; then
-    micromamba run -n "$ENV_NAME" python -m pip install -r requirements.txt
+
+    micromamba run -n "$ENV_NAME" python -m pip install -r ../requirements.txt
 else
     echo "ERROR: requirements.txt not found"
     exit 1
