@@ -17,7 +17,7 @@ def handle_error(error: Exception) -> str:
     return str(error)[:50]
 
 def generate_content_from_template(name: str, template: str, word_limit: int = None, extra_vars: Dict[str, Any] = None) -> str:
-    """Generate content using a specified template.
+    """Generate content using a specified template. (e.g. [repo-root]/single_llm_control/advisor_prompt_template.py)
 
     Parameters:
         name (str): Name of the agent.
