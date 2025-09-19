@@ -4,7 +4,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from langchain.schema import HumanMessage, SystemMessage
-from langchain_community.chat_models import ChatOpenAI
+from langchain_community.chat_models import ChatOllama
+# 2025-09-19: 
+# Commented out for now in case the team wants to make both OpenAI and local LLM options
+# availab
+# from langchain_community.chat_models import ChatOpenAI
 from core.dialog import DialogueAgent, DialogueAgentWithTools
 from core.advisory_brief import (
     TOPIC, ADVISOR_PRIORITIES, ADVISOR_DESCRIPTION, 
@@ -13,7 +17,12 @@ from core.advisory_brief import (
 
 from utilities.utilities import generate_content_from_template
 
-OPENAI_MODEL = os.getenv("OPENAI_MODEL")
+# 2025-09-19: 
+# Commented out for now in case the team wants to make both OpenAI and local LLM options
+# availab
+# OPENAI_MODEL = os.getenv("OPENAI_MODEL")
+# ToDo: clean it up
+OLLAMA_MODEL = "gpt-oss:20b"
 
 
 def generate_agent_information(agent_names: Dict, job_title: str) -> Tuple[Dict, Dict, Dict]:
@@ -52,7 +61,10 @@ def specify_topic(topic: str, agent_names: Dict, temperature = 0.0) -> str:
         SystemMessage(content="You can make a topic more specific."),
         HumanMessage(content=SPECIFIC_TOPIC.format(topic=topic, word_limit=5, names=', '.join(agent_names)))
     ]
-    return ChatOpenAI(model_name=OPENAI_MODEL, temperature=temperature)(topic_specifier_prompt).content #change temperature from 1.0 to 0.7
+    # 2025-09-19: 
+    # Commented out for now in case the team wants to make both OpenAI and local LLM options availabe
+    # return ChatOpenAI(model_name=OPENAI_MODEL, temperature=temperature)(topic_specifier_prompt).content #change temperature from 1.0 to 0.7
+    return ChatOllama(model=OLLAMA_MODEL, temperature=temperature)(topic_specifier_prompt).content #change temperature from 1.0 to 0.7
 
 def initialize_agents(agent_names: Dict, agent_system_messages: Dict, temperature = 0.0) -> List[DialogueAgent]:
     """Initialize agents for the conversation."""
@@ -60,7 +72,10 @@ def initialize_agents(agent_names: Dict, agent_system_messages: Dict, temperatur
         DialogueAgentWithTools(
             name=name,
             system_message=SystemMessage(content=system_message),
-            model=ChatOpenAI(model_name=OPENAI_MODEL, temperature=temperature),
+            # 2025-09-19: 
+            # Commented out for now in case the team wants to make both OpenAI and local LLM options availabe
+            # model=ChatOpenAI(model_name=OPENAI_MODEL, temperature=temperature),
+            model=ChatOllama(model=OLLAMA_MODEL, temperature=temperature),
             tools=tools,
             top_k_results=2
         ) for (name, tools), system_message in zip(agent_names.items(), agent_system_messages.values())

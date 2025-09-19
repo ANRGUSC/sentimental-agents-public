@@ -12,9 +12,11 @@ from utilities.sentiment import SentimentAnalyzer
 sentiment_analyzer = SentimentAnalyzer()
 #####
 # OPENAI_MODEL = os.getenv("OPENAI_MODEL") # ToDo: decide on how we want to differentiate what model to initialize (e.g. command argument, or environment vars?)
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL")
+# OLLAMA_MODEL = os.getenv("OLLAMA_MODEL")
+OLLAMA_MODEL = "gpt-oss:20b"
 # encoding = tiktoken.encoding_for_model(OPENAI_MODEL) # ToDo: same as above
-encoding = tiktoken.encoding_for_model(OLLAMA_MODEL)
+# encoding = tiktoken.encoding_for_model("cl100k_base")
+encoding = tiktoken.get_encoding("cl100k_base")
 
 class AgentMessage:
     def __init__(self, content: str, sentiment_data: dict = None, metrics: dict = None) -> None:
